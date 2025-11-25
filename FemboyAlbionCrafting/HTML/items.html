@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Ítems - Femboy Albion Crafting</title>
+    <link rel="stylesheet" href="../CSS/css.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Femboy Albion Crafting</h1>
+            <nav>
+                <a href="html.html" class="nav-link">Crafteo</a>
+                <a href="refinacion.html" class="nav-link">Refinación</a>
+                <a href="items.html" class="nav-link active">Consulta de Ítems</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="search-card">
+                <h2>Consulta de Ítems de Albion Online</h2>
+                <p>Encuentra los nombres exactos y IDs de todos los ítems para usar en la calculadora de crafteo.</p>
+                
+                <div class="search-box-items">
+                    <input type="text" id="buscador-items" placeholder="Buscar ítems por nombre...">
+                </div>
+            </section>
+
+            <div class="items-container">
+                <aside class="filters-card">
+                    <h2>Filtros</h2>
+                    
+                    <div class="filter-group">
+                        <h3>Categorías</h3>
+                        <div class="filter-options" id="filtro-categorias">
+                            <!-- Las categorías se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Tiers</h3>
+                        <div class="filter-options" id="filtro-tiers">
+                            <!-- Los tiers se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Tipo</h3>
+                        <div class="filter-options" id="filtro-tipos">
+                            <!-- Los tipos se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <button id="limpiar-filtros" class="nav-link" style="width: 100%; margin-top: 1rem;">Limpiar Filtros</button>
+                </aside>
+
+                <section>
+                    <div class="results-info">
+                        Mostrando <span id="contador-items">0</span> ítems
+                    </div>
+                    
+                    <div class="items-grid" id="grid-items">
+                        <!-- Los ítems se cargarán dinámicamente -->
+                    </div>
+                    
+                    <div class="empty-state hidden" id="sin-resultados">
+                        <h3>No se encontraron ítems</h3>
+                        <p>Intenta ajustar los filtros o términos de búsqueda</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="copy-notification" id="copy-notification">
+        ¡ID copiado al portapapeles!
+    </div>
+
+    <script src="../JS/js.js"></script>
+</body>
+</html>

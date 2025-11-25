@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refinación - Femboy Albion Crafting</title>
+    <link rel="stylesheet" href="../CSS/css.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Femboy Albion Refinación</h1>
+            <nav>
+                <a href="html.html" class="nav-link">Crafteo</a>
+                <a href="refinacion.html" class="nav-link active">Refinación</a>
+                <a href="items.html" class="nav-link">Consulta de Ítems</a>
+                <a href="procesar.html" class="nav-link">Procesar BD</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="controls-card">
+                <h2>Parámetros de Refinación</h2>
+                <div class="controls-grid">
+                    <div class="input-group">
+                        <label for="ciudad-refinacion">Ciudad de Refinación:</label>
+                        <select id="ciudad-refinacion">
+                            <option value="Lymhurst">Lymhurst (Bonus: Madera)</option>
+                            <option value="Bridgewatch">Bridgewatch (Bonus: Piedra)</option>
+                            <option value="Martlock">Martlock (Bonus: Metal)</option>
+                            <option value="Thetford">Thetford (Bonus: Fibra)</option>
+                            <option value="Fort Sterling">Fort Sterling (Bonus: Madera)</option>
+                            <option value="Caerleon">Caerleon</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="premium-refinacion">¿Premium?</label>
+                        <select id="premium-refinacion">
+                            <option value="true">Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="especializacion">Nivel de Especialización:</label>
+                        <select id="especializacion">
+                            <option value="0">0%</option>
+                            <option value="10">10%</option>
+                            <option value="20">20%</option>
+                            <option value="30">30%</option>
+                            <option value="40">40%</option>
+                            <option value="50">50%</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="search-card">
+                <h2>Seleccionar Material a Refinar</h2>
+                <div class="info-text">
+                    <h4>💡 Sistema de Refinación</h4>
+                    <p>Para refinar materiales necesitas materiales sin refinar del tier anterior. Ejemplo: Para T4 Cuero necesitas T3 Pieles.</p>
+                </div>
+                <div class="buscador-combo">
+                    <input type="text" id="buscador-material" placeholder="Escribe el nombre de un material o selecciona de la lista...">
+                    <div class="opciones hidden" id="opciones-material"></div>
+                </div>
+            </section>
+
+            <section id="resultados-refinacion" class="results-card hidden">
+                <h2>Información de Refinación</h2>
+                <div class="item-header">
+                    <img id="material-imagen" src="" alt="Imagen del material">
+                    <div class="item-info">
+                        <h3 id="material-nombre"></h3>
+                        <p id="material-tier"></p>
+                    </div>
+                </div>
+
+                <div class="calculations-grid">
+                    <div class="materials-card">
+                        <h3>Materiales de Entrada</h3>
+                        <table id="tabla-materiales-refinacion">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="costs-card">
+                        <h3>Análisis de Costos</h3>
+                        <div class="cost-item">
+                            <span>Costo Total de Materiales:</span>
+                            <span id="costo-materiales-refinacion">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Coste de Estación:</span>
+                            <span id="coste-estacion-refinacion">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Retorno Esperado:</span>
+                            <span id="retorno-esperado">0%</span>
+                        </div>
+                        <div class="cost-item highlight">
+                            <span>Coste Total por Unidad:</span>
+                            <span id="coste-total-refinacion">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Precio de Venta Estimado:</span>
+                            <span id="precio-venta-refinado">0</span>
+                        </div>
+                        <div class="cost-item result" id="ganancia-neta-refinacion-container">
+                            <span>Ganancia Neta por Unidad:</span>
+                            <span id="ganancia-neta-refinacion">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <h3>Datos del Mercado</h3>
+                    <div class="market-data">
+                        <div class="market-item">
+                            <span>Precio Material Entrada:</span>
+                            <span id="precio-entrada-refinacion">0</span>
+                        </div>
+                        <div class="market-item">
+                            <span>Precio Material Salida:</span>
+                            <span id="precio-salida-refinacion">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../JS/js.js"></script>
+</body>
+</html>

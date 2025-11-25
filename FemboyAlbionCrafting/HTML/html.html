@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Femboy Albion Crafting</title>
+    <link rel="stylesheet" href="../CSS/css.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Femboy Albion Crafting</h1>
+            <nav>
+                <a href="html.html" class="nav-link active">Crafteo</a>
+                <a href="refinacion.html" class="nav-link">Refinación</a>
+                <a href="items.html" class="nav-link">Consulta de Ítems</a>
+                <a href="procesar.html" class="nav-link">Procesar BD</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="controls-card">
+                <h2>Parámetros de Crafteo</h2>
+                <div class="controls-grid">
+                    <div class="input-group">
+                        <label for="ciudad">Ciudad de Crafteo:</label>
+                        <select id="ciudad">
+                            <option value="Lymhurst">Lymhurst</option>
+                            <option value="Bridgewatch">Bridgewatch</option>
+                            <option value="Martlock">Martlock</option>
+                            <option value="Thetford">Thetford</option>
+                            <option value="Fort Sterling">Fort Sterling</option>
+                            <option value="Caerleon">Caerleon</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="premium">¿Premium?</label>
+                        <select id="premium">
+                            <option value="true">Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="devolucion">% Devolución de Materiales:</label>
+                        <input type="range" id="devolucion" min="0" max="48" value="15">
+                        <span id="devolucion-value">15%</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="usar-foco">¿Usar Foco?</label>
+                        <select id="usar-foco">
+                            <option value="true">Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="search-card">
+                <h2>Buscar Ítem para Craftear</h2>
+                <div class="info-text">
+                    <h4>💡 Información Importante</h4>
+                    <p>Este sistema calcula usando materiales encantados directamente del mercado. Los ítems con encantamiento (4.1, 4.2, 4.3, 4.4) se craftean con materiales del mismo encantamiento.</p>
+                </div>
+                <div class="buscador-combo">
+                    <input type="text" id="buscador-item" placeholder="Escribe el nombre de un ítem o selecciona de la lista...">
+                    <div class="opciones hidden" id="opciones-item"></div>
+                </div>
+            </section>
+
+            <section id="resultados" class="results-card hidden">
+                <h2>Información de Crafteo</h2>
+                <div class="item-header">
+                    <img id="item-imagen" src="" alt="Imagen del ítem">
+                    <div class="item-info">
+                        <h3 id="item-nombre"></h3>
+                        <p id="item-categoria"></p>
+                    </div>
+                </div>
+
+                <div class="calculations-grid">
+                    <div class="materials-card">
+                        <h3>Materiales Requeridos</h3>
+                        <table id="tabla-materiales">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="costs-card">
+                        <h3>Análisis de Costos</h3>
+                        <div class="cost-item">
+                            <span>Costo Total de Materiales:</span>
+                            <span id="costo-materiales">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Coste de Estación:</span>
+                            <span id="coste-estacion">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Devolución de Materiales:</span>
+                            <span id="devolucion-aplicada">0</span>
+                        </div>
+                        <div class="cost-item highlight">
+                            <span>Coste Total de Producción:</span>
+                            <span id="coste-total">0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Precio de Venta Estimado:</span>
+                            <span id="precio-venta">0</span>
+                        </div>
+                        <div class="cost-item result" id="ganancia-neta-container">
+                            <span>Ganancia Neta:</span>
+                            <span id="ganancia-neta">0</span>
+                        </div>
+                        <div class="cost-item result" id="margen-ganancia-container">
+                            <span>Margen de Ganancia:</span>
+                            <span id="margen-ganancia">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <h3>Datos del Mercado</h3>
+                    <div class="market-data">
+                        <div class="market-item">
+                            <span>Precio de Venta Mínimo:</span>
+                            <span id="precio-minimo">0</span>
+                        </div>
+                        <div class="market-item">
+                            <span>Precio de Compra Máximo:</span>
+                            <span id="precio-compra">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../JS/js.js"></script>
+</body>
+</html>
